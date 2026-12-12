@@ -1,0 +1,589 @@
+:root {
+  --bg-page: #eef5ff;
+  --bg-surface: #ffffff;
+  --bg-soft: #e0efff;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+  --accent: #0ea5e9;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #dbeafe;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 10px 28px -6px rgba(37, 99, 235, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04);
+  --shadow-hover: 0 16px 34px -8px rgba(37, 99, 235, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top left, #f8fbff 0%, var(--bg-page) 60%, #e4efff 100%);
+  color: var(--text-main);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Layout Utama */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 255px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-color);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.brand-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px 20px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+}
+
+.brand-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.3px;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: -2px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+  transform: translateX(2px);
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+.main-content {
+  flex: 1;
+  padding: 26px 30px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Topbar ala Referensi */
+.topbar {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary-light);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+}
+
+/* Card & Grid */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 18px;
+}
+
+/* Form & Tombol */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: #ffffff;
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+}
+
+/* Badge & Alert */
+.badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-soft);
+  color: var(--primary);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.alert-success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+/* Tabel */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+th, td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: #f8fbff;
+}
+
+/* =========================================================
+   3 VARIASI NUANSA BIRU PER ROLE
+   ========================================================= */
+
+/* 1. PELANGGAN: Biru Langit (Sky Blue) */
+body.theme-customer {
+  --bg-page: #e8f6ff;
+  --bg-soft: #dff2ff;
+  --primary: #0284c7;
+  --primary-dark: #0369a1;
+  --primary-light: #f0f9ff;
+  --accent: #38bdf8;
+  --border-color: #bae6fd;
+}
+
+body.theme-customer .sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+/* 2. KURIR: Biru Terang (Bright Electric Blue) */
+body.theme-courier {
+  --bg-page: #eaf2ff;
+  --bg-soft: #dbeafe;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+  --accent: #0ea5e9;
+  --border-color: #93c5fd;
+}
+
+body.theme-courier .sidebar {
+  background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
+  border-right: none;
+}
+
+body.theme-courier .sidebar .brand-title,
+body.theme-courier .sidebar .brand-sub {
+  color: #ffffff;
+}
+
+body.theme-courier .sidebar .brand-box {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+body.theme-courier .sidebar .nav-link {
+  color: #e0f2fe;
+}
+
+body.theme-courier .sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+body.theme-courier .sidebar .nav-link.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+/* 3. ADMIN: Biru Gelap (Deep Navy Blue) */
+body.theme-admin {
+  --bg-page: #e9eff8;
+  --bg-soft: #dbeafe;
+  --primary: #1e3a8a;
+  --primary-dark: #172554;
+  --primary-light: #eff6ff;
+  --accent: #1d4ed8;
+  --border-color: #cbd5e1;
+}
+
+body.theme-admin .sidebar {
+  background: linear-gradient(180deg, #0b132b 0%, #172554 60%, #1e3a8a 100%);
+  border-right: none;
+}
+
+body.theme-admin .sidebar .brand-title,
+body.theme-admin .sidebar .brand-sub {
+  color: #ffffff;
+}
+
+body.theme-admin .sidebar .brand-box {
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+body.theme-admin .sidebar .nav-link {
+  color: #cbd5e1;
+}
+
+body.theme-admin .sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+body.theme-admin .sidebar .nav-link.active {
+  background: #ffffff;
+  color: #172554;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+@media (max-width: 820px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  /* === COLLAPSIBLE SIDEBAR (BUKA / TUTUP TULISAN) === */
+.sidebar {
+  position: relative;
+  transition: width 0.25s ease, padding 0.25s ease;
+  overflow-x: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* Penyesuaian tombol toggle khusus tema admin (sidebar gelap) */
+body.theme-admin .sidebar-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+body.theme-admin .sidebar-toggle-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Bungkus label tulisan agar mudah disembunyikan/ditampilkan */
+.nav-text,
+.brand-text-group {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.2s ease, max-width 0.25s ease;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+/* Kondisi saat sidebar DITUTUP (collapsed) */
+.app-layout.sidebar-collapsed .sidebar {
+  width: 78px;
+  padding: 20px 12px;
+}
+
+.app-layout.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+}
+
+.app-layout.sidebar-collapsed .brand-text-group,
+.app-layout.sidebar-collapsed .nav-text {
+  display: none;
+}
+
+.app-layout.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding: 11px 8px;
+}
+
+.app-layout.sidebar-collapsed .brand-box {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+  .main-content {
+    padding: 18px;
+  }
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* === COLLAPSIBLE SIDEBAR === */
+.sidebar {
+  position: relative;
+  transition: width 0.25s ease, padding 0.25s ease;
+  overflow-x: hidden;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sidebar-toggle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+body.theme-admin .sidebar-toggle-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+body.theme-admin .sidebar-toggle-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.nav-text,
+.brand-text-group {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.2s ease, max-width 0.25s ease;
+}
+
+.nav-icon {
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.app-layout.sidebar-collapsed .sidebar {
+  width: 78px;
+  padding: 20px 12px;
+}
+
+.app-layout.sidebar-collapsed .sidebar-header {
+  justify-content: center;
+}
+
+.app-layout.sidebar-collapsed .brand-text-group,
+.app-layout.sidebar-collapsed .nav-text {
+  display: none;
+}
+
+.app-layout.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding: 11px 8px;
+}
+
+.app-layout.sidebar-collapsed .brand-box {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
