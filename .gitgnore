@@ -1,0 +1,11 @@
+# File sensitif / konfigurasi lokal
+config/koneksi.php
+
+# File upload sementara / bukti bayar lokal
+assets/uploads/payments/*
+!assets/uploads/payments/.gitkeep
+
+# Cache / log / sistem OS
+*.log
+.DS_Store
+Thumbs.db
