@@ -81,6 +81,21 @@ $rev_kpi = mysqli_fetch_assoc($q_rev) ?: ['total_rev' => 0, 'avg_laundry' => 0, 
 if ($q_rev) {
     mysqli_free_result($q_rev);
 }
+
+$review_comments = [];
+$q_com = mysqli_query($conn, "
+    SELECT comment, laundry_rating, courier_rating, created_at
+    FROM reviews
+    WHERE comment IS NOT NULL AND TRIM(comment) <> ''
+    ORDER BY id DESC
+    LIMIT 5
+");
+if ($q_com) {
+    while ($rc = mysqli_fetch_assoc($q_com)) {
+        $review_comments[] = $rc;
+    }
+    mysqli_free_result($q_com);
+}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -216,9 +231,9 @@ if ($q_rev) {
           <?php else: ?>
             <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
               <?php foreach ($status_summary as $st): ?>
-                <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 10px; background:var(--primary-light); border-radius:8px;">
-                  <span><?= htmlspecialchars($st['status']) ?></span>
-                  <strong><?= (int)$st['cnt'] ?></strong>
+                <div style="display:flex; justify-content:space-between; font-size:13px; padding:6px 10px; background:#eff4fa; color:#0f172a; border-radius:8px;">
+                  <span style="color:#0f172a; font-weight:500;"><?= htmlspecialchars($st['status']) ?></span>
+                  <strong style="color:#0f172a;"><?= (int)$st['cnt'] ?></strong>
                 </div>
               <?php endforeach; ?>
             </div>
@@ -228,6 +243,24 @@ if ($q_rev) {
             <div><strong>Rating Laundry:</strong> <?= htmlspecialchars((string)($rev_kpi['avg_laundry'] ?? 0)) ?> / 5.0</div>
             <div><strong>Rating Kurir:</strong> <?= htmlspecialchars((string)($rev_kpi['avg_courier'] ?? 0)) ?> / 5.0</div>
             <div style="color:var(--text-muted); font-size:12px; margin-top:4px;">Dari <?= (int)($rev_kpi['total_rev'] ?? 0) ?> ulasan</div>
+
+            <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border-color);">
+              <div style="font-weight:600; font-size:12.5px; margin-bottom:6px;">Komentar Terbaru</div>
+              <?php if (empty($review_comments)): ?>
+                <div style="color:var(--text-muted); font-size:12px;">Belum ada komentar ulasan.</div>
+              <?php else: ?>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <?php foreach ($review_comments as $rc): ?>
+                    <div style="padding:7px 9px; border-radius:8px; background:rgba(255,255,255,0.12); font-size:12px; line-height:1.4;">
+                      <div>&ldquo;<?= htmlspecialchars($rc['comment']) ?>&rdquo;</div>
+                      <div style="font-size:11px; opacity:0.8; margin-top:2px;">
+                        Laundry: <?= htmlspecialchars((string)($rc['laundry_rating'] ?? '-')) ?>/5 &bull; Kurir: <?= htmlspecialchars((string)($rc['courier_rating'] ?? '-')) ?>/5
+                      </div>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
+            </div>
           </div>
         </div>
       </div>
